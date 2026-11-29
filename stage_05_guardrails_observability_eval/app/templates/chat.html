@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chatbot básico</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="eyebrow">Taller de agentes</span>
+        <h1>Chatbot básico</h1>
+      </div>
+      <button id="new-conversation" class="button button-primary">+ Nueva conversación</button>
+      <div id="conversation-list" class="conversation-list"></div>
+    </aside>
+
+    <section class="chat-panel">
+      <header class="chat-header">
+        <div>
+          <span id="user-label" class="eyebrow">Usuario</span>
+          <h2 id="conversation-title">Selecciona una conversación</h2>
+        </div>
+        <div class="header-actions">
+          <span id="status" class="status">Listo</span>
+          <button id="trace-button" class="button button-secondary" type="button">Ver trazas</button>
+        </div>
+      </header>
+
+      <div id="messages" class="messages">
+        <div class="empty-state">
+          <h3>Empieza una conversación</h3>
+          <p>Crea una conversación y escribe un mensaje para hablar con el agente.</p>
+        </div>
+      </div>
+
+      <form id="message-form" class="composer">
+        <textarea id="message-input" rows="2" maxlength="4000"
+          placeholder="Escribe un mensaje..." disabled></textarea>
+        <button id="send-button" class="button button-primary" type="submit" disabled>Enviar</button>
+      </form>
+    </section>
+  </main>
+  <dialog id="trace-dialog" class="trace-dialog">
+    <div class="trace-dialog-header">
+      <h2>Trazas de ejecución</h2>
+      <button id="close-traces" class="button button-secondary" type="button">Cerrar</button>
+    </div>
+    <div class="trace-browser">
+      <aside id="trace-list" class="trace-list">
+        <div id="trace-tree" class="trace-tree"></div>
+      </aside>
+      <section id="trace-detail" class="trace-detail" aria-live="polite">
+        <div class="trace-placeholder">
+          <strong>Selecciona un turno</strong>
+          <span>Elige una traza para inspeccionar su ejecución.</span>
+        </div>
+      </section>
+    </div>
+  </dialog>
+  <script src="/static/app.js?v=2"></script>
+</body>
+</html>

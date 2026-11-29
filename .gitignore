@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+stage_01_basic/data/*.db
+stage_04_subagents_with_tools/data/*.duckdb
+stage_04_subagents_with_tools/data/*.db
+stage_04_subagents_with_tools/data/*.jsonl
+stage_02_subagent_as_tool/data/*.db
+stage_03_handoff/data/*.db
+stage_05_guardrails_observability_eval/data/*.db
+stage_05_guardrails_observability_eval/data/*.duckdb
+stage_05_guardrails_observability_eval/data/*.jsonl

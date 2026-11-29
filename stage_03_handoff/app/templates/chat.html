@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chatbot básico</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="eyebrow">Taller de agentes</span>
+        <h1>Chatbot básico</h1>
+      </div>
+      <button id="new-conversation" class="button button-primary">+ Nueva conversación</button>
+      <div id="conversation-list" class="conversation-list"></div>
+    </aside>
+
+    <section class="chat-panel">
+      <header class="chat-header">
+        <div>
+          <span id="user-label" class="eyebrow">Usuario</span>
+          <h2 id="conversation-title">Selecciona una conversación</h2>
+        </div>
+        <span id="status" class="status">Listo</span>
+      </header>
+
+      <div id="messages" class="messages">
+        <div class="empty-state">
+          <h3>Empieza una conversación</h3>
+          <p>Crea una conversación y escribe un mensaje para hablar con el agente.</p>
+        </div>
+      </div>
+
+      <form id="message-form" class="composer">
+        <textarea id="message-input" rows="2" maxlength="4000"
+          placeholder="Escribe un mensaje..." disabled></textarea>
+        <button id="send-button" class="button button-primary" type="submit" disabled>Enviar</button>
+      </form>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
