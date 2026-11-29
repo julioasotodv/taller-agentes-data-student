@@ -2,7 +2,7 @@
 
 Este repositorio contiene la versión de trabajo para el alumnado. Las cinco
 fases tienen el frontend, los contratos y la mayor parte de la infraestructura
-preparados, pero algunas funciones relevantes están marcadas con `TODO` y deben
+preparados, pero algunas funciones relevantes están marcadas con `TODO` y pueden
 completarse mediante vibe coding.
 
 No es necesario utilizar OpenCode ni un harness especial. Puedes trabajar con
