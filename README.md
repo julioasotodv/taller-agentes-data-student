@@ -27,9 +27,27 @@ seguir el flujo de una petición y hacer cambios pequeños.
 ```powershell
 uv sync
 Copy-Item .env.example .env
-# Completa GEMINI_API_KEY en .env
+# Completa la clave del proveedor elegido en .env
 uv run uvicorn stage_01_basic.app.main:app --reload
 ```
+
+## Proveedor del modelo
+
+Puedes trabajar con Gemini o con OpenAI. Pydantic AI selecciona el proveedor a
+partir de `PYDANTIC_AI_MODEL`:
+
+```env
+# Gemini
+GEMINI_API_KEY=...
+PYDANTIC_AI_MODEL=google:gemini-3.1-flash-lite
+
+# OpenAI
+OPENAI_API_KEY=...
+PYDANTIC_AI_MODEL=openai:gpt-4o-mini
+```
+
+Configura solo la clave del proveedor que vayas a utilizar. Nunca guardes una
+clave real en Git.
 
 Cada fase es una aplicación independiente. Consulta el README de la fase para
 conocer el módulo de arranque y el comportamiento esperado.
@@ -70,7 +88,7 @@ SQLite y se lo envía al agente:
 2. FastAPI identifica al usuario y la conversación
 3. SQLite devuelve el historial persistido
 4. Pydantic AI recibe el mensaje nuevo y ese historial
-5. Gemini genera una respuesta
+5. El proveedor configurado genera una respuesta
 6. La aplicación guarda el nuevo turno y el historial actualizado en SQLite
 7. El frontend muestra la respuesta
 ```
