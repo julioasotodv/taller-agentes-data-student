@@ -179,10 +179,6 @@ didáctica. El alcance actual de cada una es:
   guardarraíl final con LLM, trazabilidad local e histórica consultable,
   visualizador de ejecuciones, dataset de evaluación y tests de regresión.
 
-La stage 04 termina en las capacidades descritas en su README. No incluye un
-router independiente, un agente de documentación/RAG, un agente de perfilado
-de ficheros ni el sistema completo de guardarraíles y evaluación de la stage 05.
-
 En todas las fases, el código de los agentes está dentro de
 `app/agents/`. Las fases que tienen trazas o contexto multiagente utilizan
 además `app/execution/`.
