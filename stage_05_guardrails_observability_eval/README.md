@@ -141,8 +141,9 @@ generales. Cada caso se ejecuta en una conversación independiente:
 uv run python stage_05_guardrails_observability_eval/evals/run_evals.py
 ```
 
-El runner requiere `GEMINI_API_KEY` y evalúa agentes, fuentes, tools y decisión
-del guardarraíl, sin exigir igualdad literal en texto generado.
+El runner requiere la clave del proveedor configurado (`GEMINI_API_KEY` para
+`google:*` u `OPENAI_API_KEY` para `openai:*`) y evalúa agentes, fuentes, tools
+y decisión del guardarraíl, sin exigir igualdad literal en texto generado.
 
 Los tests deterministas se ejecutan con:
 

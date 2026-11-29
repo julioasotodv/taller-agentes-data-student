@@ -19,5 +19,5 @@ literalmente la respuesta generada por el modelo.
 uv run python stage_05_guardrails_observability_eval/evals/run_evals.py
 ```
 
-Necesita las mismas variables de entorno que la aplicación, incluida
-`GEMINI_API_KEY`.
+Necesita las mismas variables de entorno que la aplicación: `GEMINI_API_KEY`
+si se usa `google:*` u `OPENAI_API_KEY` si se usa `openai:*`.

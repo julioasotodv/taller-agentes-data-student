@@ -307,13 +307,13 @@ Pydantic AI usa `ToolOutput` por defecto cuando `output_type` es un
 argumentos de esa herramienta. Al envolver el tipo con `NativeOutput`, solicita
 la salida estructurada nativa del proveedor mediante un JSON Schema. En Gemini,
 esto se traduce en `response_mime_type="application/json"` y
-`response_json_schema`.
+`response_json_schema`; en OpenAI se traduce en Structured Outputs.
 
 Esta diferencia es relevante para el agente de datos. Su campo `answer` contiene
 texto natural potencialmente largo; con `ToolOutput` ese texto viajaba dentro de
 los argumentos de `final_result`, mientras que con `NativeOutput` forma parte de
-la respuesta JSON nativa de Gemini. El esquema continúa validando los campos y
- el valor de `handoff_to`.
+  la respuesta JSON nativa del proveedor. El esquema continúa validando los
+  campos y el valor de `handoff_to`.
 
 En el orquestador, el handoff se ha separado del modelo de respuesta mediante
 una output function. Así el modelo no tiene que expresar simultáneamente una
@@ -321,19 +321,20 @@ respuesta final vacía y un campo `handoff_to`: selecciona directamente
 `handoff_to_data_agent`, y Pydantic AI termina ese run. Esta separación evita
 que el handoff compita innecesariamente con `ask_joke_specialist`.
 
-La documentación de Pydantic AI especifica que Gemini 3 permite combinar
-`NativeOutput` con herramientas de función. Por eso los especialistas pueden
-mantener sus herramientas durante sus ejecuciones:
+La documentación de Pydantic AI especifica que el modelo configurado debe
+admitir combinar `NativeOutput` con herramientas de función. Gemini 3 y los
+modelos OpenAI compatibles con Structured Outputs son opciones adecuadas para
+este patrón. Por eso los especialistas pueden mantener sus herramientas:
 
 ```text
 NativeOutput(JokeOutput o DataAgentOutput)
   + herramientas del especialista
 ```
 
-Esta combinación no debe extrapolarse automáticamente a Gemini anteriores:
+Esta combinación no debe extrapolarse automáticamente a cualquier modelo:
 Pydantic AI muestra un error cuando el modelo no admite salida nativa y
-herramientas en la misma petición. La elección actual depende de que el taller
-utiliza `google:gemini-3.1-flash-lite`.
+herramientas en la misma petición. Si se cambia de proveedor, hay que verificar
+el modelo concreto antes del taller.
 
 ## Caso de uso actual
 

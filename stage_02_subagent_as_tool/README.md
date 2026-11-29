@@ -104,16 +104,18 @@ joke_agent = Agent(
 ```
 
 `NativeOutput` hace que Pydantic AI utilice la funcionalidad de salida
-estructurada nativa del proveedor (en Gemini, `application/json` y un JSON
-Schema), en lugar de representar el resultado como una llamada a la herramienta
-especial `final_result`. Esto es especialmente útil cuando un campo contiene
-texto natural más largo: el campo sigue estando validado por el esquema, pero
-no se transporta como un argumento de herramienta.
+estructurada nativa del proveedor, en lugar de representar el resultado como
+una llamada a la herramienta especial `final_result`. En Gemini se traduce a
+JSON nativo con `application/json` y un JSON Schema; en OpenAI se utiliza
+Structured Outputs. Esto es especialmente útil cuando un campo contiene texto
+natural más largo: el campo sigue estando validado por el esquema, pero no se
+transporta como un argumento de herramienta.
 
 El modo por defecto de Pydantic AI para un `BaseModel` es `ToolOutput`, que
 también es válido y está soportado por muchos modelos. En este taller usamos
-`NativeOutput` en los especialistas estructurados para aproximarnos al
-`response_schema` nativo de Gemini.
+`NativeOutput` en los especialistas estructurados porque tanto Gemini 3 como
+los modelos OpenAI compatibles con Structured Outputs pueden expresar el
+contrato directamente.
 
 ## Arquitectura implementada
 
@@ -134,7 +136,7 @@ El código se puede seguir en:
 
 - `app/agents/orchestrator_agent.py`: orquestador y herramienta `ask_joke_specialist`.
 - `app/agents/joke_agent.py`: especialista y modelo `JokeOutput`.
-- `app/agents/model.py`: construcción compartida del modelo Gemini.
+- `app/agents/model.py`: construcción compartida del modelo configurado.
 - `app/execution/trace.py`: traza determinista de delegaciones para la interfaz.
 
 La herramienta sigue utilizando `@agent.tool_plain`. La traza no se obtiene

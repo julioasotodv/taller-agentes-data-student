@@ -268,10 +268,11 @@ indicado. La output function del handoff se mantiene separada del modelo de
 respuesta para no obligar al orquestador a producir a la vez una respuesta
 vacía y una decisión de control.
 
-La implementación utiliza `google:gemini-3.1-flash-lite`. La compatibilidad
-entre salida nativa y herramientas puede variar entre proveedores y modelos;
-no se debe asumir que el mismo patrón funciona sin cambios en modelos Gemini
-anteriores.
+La implementación puede utilizar `google:gemini-3.1-flash-lite` o un modelo
+OpenAI compatible con Structured Outputs, configurado mediante
+`PYDANTIC_AI_MODEL`. La compatibilidad entre salida nativa y herramientas puede
+variar entre proveedores y familias de modelos; si se cambia de modelo, hay que
+comprobar sus capacidades en la versión de Pydantic AI instalada.
 
 ## Límites y errores
 

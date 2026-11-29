@@ -26,7 +26,7 @@ Usuario
   -> SQLite devuelve history_json
   -> Pydantic AI reconstruye message_history
   -> agent.run(mensaje_nuevo, message_history=history)
-  -> Gemini recibe el contexto y genera la respuesta
+  -> el proveedor configurado recibe el contexto y genera la respuesta
   -> SQLite guarda el nuevo turno y el history_json actualizado
   -> FastAPI devuelve la respuesta
   -> navegador muestra el mensaje
@@ -87,7 +87,7 @@ SQLite
 ```
 
 Esto significa que SQLite es la memoria persistente de esta aplicación, pero no
-es el contexto que Gemini entiende directamente. Antes de llamar al modelo,
+es el contexto que el proveedor entiende directamente. Antes de llamar al modelo,
 Pydantic AI deserializa `history_json` y lo convierte en mensajes de su modelo
 interno. Después, esos mensajes se vuelven a serializar para almacenarlos.
 
@@ -123,7 +123,7 @@ Gemini. La conversación empieza de nuevo.
 
 - `app/main.py`: aplicación FastAPI y endpoints.
 - `app/agents/orchestrator_agent.py`: definición del agente Pydantic AI.
-- `app/agents/model.py`: construcción del modelo Gemini.
+- `app/agents/model.py`: construcción del modelo configurado.
 - `app/database.py`: creación de la base de datos.
 - `app/repositories.py`: persistencia de usuarios, conversaciones y mensajes.
 - `app/models.py`: modelos de entrada y salida de la API.

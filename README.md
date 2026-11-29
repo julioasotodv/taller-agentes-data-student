@@ -98,7 +98,7 @@ Por tanto, en esta aplicación:
 ```text
 SQLite = memoria persistente de la conversación
 Pydantic AI = ejecución del agente en el turno actual
-Gemini = modelo que recibe el contexto y genera la respuesta
+Proveedor LLM = modelo que recibe el contexto y genera la respuesta
 ```
 
 La conversación no “vive dentro” del modelo. El modelo solo ve los mensajes que
@@ -135,12 +135,15 @@ Por ejemplo, se pueden abrir dos espacios de usuario independientes:
 - <http://127.0.0.1:8000/u/julio>
 - <http://127.0.0.1:8000/u/pepe>
 
-El modelo se configura con la variable `PYDANTIC_AI_MODEL`. Por defecto se usa
-`google:gemini-3.1-flash-lite`, que requiere `GEMINI_API_KEY`.
+El modelo se configura con `PYDANTIC_AI_MODEL` y admite Gemini u OpenAI:
 
 ```powershell
 $env:GEMINI_API_KEY = "..."
 $env:PYDANTIC_AI_MODEL = "google:gemini-3.1-flash-lite"
+
+# Alternativa OpenAI
+$env:OPENAI_API_KEY = "..."
+$env:PYDANTIC_AI_MODEL = "openai:gpt-4o-mini"
 ```
 
 En la red corporativa puede ser necesario permitir temporalmente el certificado
